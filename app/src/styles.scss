@@ -1,0 +1,290 @@
+/* You can add global styles to this file, and also import other style files */
+/* ------------------------------
+   Modern Chatbot UI (Premium)
+--------------------------------*/
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Roboto", sans-serif;
+  font-optical-sizing: auto;
+}
+
+/* Root Colors */
+:root {
+  --primary: #4f46e5;         /* Indigo */
+  --primary-light: #eef2ff;
+  --bg: #ffffff;
+  --panel-bg: #f9f9fb;
+  --border: #e5e7eb;
+  --text: #111827;
+  --text-light: #6b7280;
+  --bot-bg: #eef2ff;
+  --user-bg: #4f46e5;
+  --shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+/* --------------------------------
+   Chatbot Floating Container
+---------------------------------*/
+.chatbot {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  font-family: "Inter", sans-serif;
+}
+
+/* When closed, hide panel */
+.chatbot.closed .chatbot__panel {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+}
+
+/* --------------------------------
+   Launcher Button
+---------------------------------*/
+.chatbot__launcher {
+  background: var(--primary);
+  color: #fff;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  position: relative;
+  transition: 0.25s ease-in-out;
+}
+
+.chatbot__launcher:hover {
+  transform: scale(1.07);
+}
+
+/* Badge */
+.launcher__badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 12px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+
+/* --------------------------------
+   Panel
+---------------------------------*/
+.chatbot__panel {
+  width: 360px;
+  height: 520px;
+  background: var(--panel-bg);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+  margin-bottom: 12px;
+  transition: 0.25s cubic-bezier(0.35, 0.1, 0.25, 1);
+  transform-origin: bottom right;
+}
+
+/* --------------------------------
+   Header
+---------------------------------*/
+.chatbot__header {
+  padding: 16px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 16px 16px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header__title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.header__actions .icon-btn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  margin-left: 10px;
+  transition: 0.3s;
+}
+
+.header__actions .icon-btn:hover {
+  opacity: 0.7;
+}
+
+/* --------------------------------
+   Chat Body
+---------------------------------*/
+.chatbot__body {
+  padding: 18px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Scrollbar */
+.chatbot__body::-webkit-scrollbar {
+  width: 6px;
+}
+.chatbot__body::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+/* Messages */
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.message {
+  display: flex;
+}
+
+.message.from-user {
+  justify-content: flex-end;
+}
+
+.message.from-bot {
+  justify-content: flex-start;
+}
+
+.message__bubble {
+  max-width: 72%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.message.from-user .message__bubble {
+  background: var(--user-bg);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.message.from-bot .message__bubble {
+  background: var(--bot-bg);
+  color: var(--text);
+  border-bottom-left-radius: 4px;
+}
+
+.message__meta {
+  margin-top: 6px;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+/* --------------------------------
+   Typing Indicator
+---------------------------------*/
+.typing {
+  display: flex;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.typing span {
+  width: 7px;
+  height: 7px;
+  background: var(--primary);
+  border-radius: 50%;
+  animation: typingBounce 0.9s infinite alternate;
+}
+
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+  from { opacity: 0.3; transform: translateY(0); }
+  to   { opacity: 1; transform: translateY(-5px); }
+}
+
+/* --------------------------------
+   Footer Composer
+---------------------------------*/
+.chatbot__footer {
+  padding: 14px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 0 0 16px 16px;
+}
+
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.composer__input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  font-size: 15px;
+  background: #fff;
+}
+
+.composer__input:focus {
+  outline: 2px solid var(--primary-light);
+}
+
+.attach,
+.send {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.attach:hover,
+.send:hover {
+  background: #4338ca;
+}
+
+.send:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* --------------------------------
+   File Upload Section
+---------------------------------*/
+.upload {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.upload input[type="file"] {
+  font-size: 14px;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--text-light);
+}

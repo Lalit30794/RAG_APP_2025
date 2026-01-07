@@ -1,0 +1,130 @@
+<!-- Modern Chatbot UI (Angular 20 @if / @for) -->
+
+<section class="hero-shell">
+  <div class="hero-shell__gradient hero-shell__gradient--primary"></div>
+  <div class="hero-shell__gradient hero-shell__gradient--accent"></div>
+
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="chip-row">
+        <span class="chip chip--success">Live RAG demo</span>
+        <span class="chip chip--outline">Grounded in your knowledge base</span>
+      </div>
+      <h1>Build human-grade answers with a conversational AI that knows your data.</h1>
+      <p class="lede">
+        Give teammates and customers a fast, citation-ready copilot. Upload docs, chat in natural language, and keep everything secure with retrieval-augmented generation.
+      </p>
+      <div class="cta-row">
+        <button type="button" class="btn btn-primary" (click)="toggle()">Start chatting</button>
+        <button type="button" class="btn btn-ghost">Browse sample prompts</button>
+      </div>
+
+      <div class="insight-row">
+        <div class="stat-card">
+          <div class="stat-card__label">Avg. answer confidence</div>
+          <div class="stat-card__value">97%</div>
+          <div class="stat-card__meta">Verified with vector search</div>
+        </div>
+        <div class="pill-list">
+          <span class="pill">Realtime grounding</span>
+          <span class="pill">Source citations</span>
+          <span class="pill">File uploads</span>
+          <span class="pill">Safety guardrails</span>
+        </div>
+      </div>
+
+      <div class="trust-bar">
+        <div class="trust-bar__label">Trusted for AI support desks</div>
+        <div class="trust-bar__dots">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <div class="panel__label">Conversational preview</div>
+
+      <div class="bot-figure">
+        <div class="bot-figure__glow"></div>
+        <img src="./bot.png" alt="Chatbot mascot" class="bot-figure__img" />
+
+        <div class="bot-figure__bubble bot-figure__bubble--left">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <div class="bot-figure__bubble bot-figure__bubble--right">
+          <span class="line line--long"></span>
+          <span class="line line--mid"></span>
+          <span class="line line--short"></span>
+        </div>
+      </div>
+
+      <div class="chatbot" [class.closed]="isClosed()">
+
+        <div class="chatbot__launcher" (click)="toggle()">
+          <div class="launcher__icon">💬</div>
+          @if (unreadCount() > 0) {
+            <div class="launcher__badge">{{ unreadCount() }}</div>
+          }
+        </div>
+
+        <aside class="chatbot__panel" role="dialog" aria-label="Chatbot Panel">
+          <header class="chatbot__header">
+            <div>
+              <div class="header__eyebrow">RAG Copilot</div>
+              <div class="header__title">Support Bot</div>
+            </div>
+            <div class="header__actions">
+              <button class="icon-btn" (click)="minimize()">—</button>
+              <button class="icon-btn" (click)="close()">✕</button>
+            </div>
+          </header>
+
+          <section class="chatbot__body" #scrollContainer>
+            <div class="messages">
+              @for (m of messages; track $index) {
+                <div class="message"
+                     [class.from-user]="m.sender === 'user'"
+                     [class.from-bot]="m.sender === 'bot'">
+                  <div class="message__bubble">
+                    <div class="message__text">{{ m.text }}</div>
+                    <div class="message__meta">{{ m.time | date:'shortTime' }}</div>
+                  </div>
+                </div>
+              }
+            </div>
+
+            @if (isTyping()) {
+              <div class="typing"><span></span><span></span><span></span></div>
+            }
+          </section>
+
+          <footer class="chatbot__footer">
+          <form class="composer" [formGroup]="messageForm" (ngSubmit)="sendMessage()">
+            <button type="button" class="attach" (click)="toggleUpload()">📎</button>
+            <input
+              class="composer__input"
+              formControlName="message"
+              placeholder="Ask me anything..."
+            />
+            <button class="send" type="submit" [disabled]="!messageForm.get('message')?.value?.trim()">
+              Send
+            </button>
+          </form>
+
+
+            @if (showUpload()) {
+              <div class="upload">
+                <input type="file" (change)="onFile($event)" />
+                <small class="hint">Supported: PDF, PNG, JPG, TXT</small>
+              </div>
+            }
+          </footer>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<router-outlet></router-outlet>
